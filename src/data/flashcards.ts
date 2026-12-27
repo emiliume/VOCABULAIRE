@@ -1,0 +1,26 @@
+import type { Flashcard } from '../types';
+
+export const flashcards: Flashcard[] = [
+  { id: 'fc001', themeId: 'pronoms', front: 'Quelle fonction pour le relatif dont ?', back: 'Complément de de. Exemple : les arguments dont elle dispose.' },
+  { id: 'fc002', themeId: 'pronoms', front: 'Quel est l’ordre de me et le devant le verbe ?', back: 'Me précède le : Il me le donne.' },
+  { id: 'fc003', themeId: 'pronoms', front: 'En et y : quelle est la différence ?', back: 'En reprend un complément de de ou une quantité ; y reprend un lieu ou un complément introduit par à.' },
+  { id: 'fc004', themeId: 'articulateurs', front: 'Par ailleurs ou en revanche ?', back: 'Par ailleurs ajoute ; en revanche oppose.' },
+  { id: 'fc005', themeId: 'articulateurs', front: 'Quelle valeur pour dès que ?', back: 'Un point temporel de déclenchement.' },
+  { id: 'fc006', themeId: 'connecteurs', front: 'Bien que + quel mode ?', back: 'Le subjonctif : Bien qu’il soit prudent.' },
+  { id: 'fc007', themeId: 'connecteurs', front: 'Malgré + quelle construction ?', back: 'Un nom ou un pronom, jamais une proposition conjuguée.' },
+  { id: 'fc008', themeId: 'connecteurs', front: 'À condition que + quel mode ?', back: 'Le subjonctif : à condition que les sources soient citées.' },
+  { id: 'fc009', themeId: 'modes-temps', front: 'Il faut que + quel mode ?', back: 'Le subjonctif : Il faut que nous finissions.' },
+  { id: 'fc010', themeId: 'modes-temps', front: 'Si + plus-que-parfait appelle quel temps ?', back: 'Le conditionnel passé pour une hypothèse passée non réalisée.' },
+  { id: 'fc011', themeId: 'modes-temps', front: 'Futur au discours indirect après un verbe au passé ?', back: 'Conditionnel présent : Elle a dit qu’elle serait prête.' },
+  { id: 'fc012', themeId: 'accords', front: 'Participe passé avec avoir et COD antéposé', back: 'Il s’accorde avec le COD : les lettres qu’elle a écrites.' },
+  { id: 'fc013', themeId: 'accords', front: 'Verbe pronominal avec COI', back: 'Le participe reste invariable : Elles se sont lavé les mains.' },
+  { id: 'fc014', themeId: 'participes', front: 'Participe présent de savoir', back: 'Sachant.' },
+  { id: 'fc015', themeId: 'participes', front: 'Adjectif usuel pour un argument persuasif', back: 'Convaincant.' },
+  { id: 'fc016', themeId: 'prefixes', front: 'Forme correcte de impatient', back: 'Impatient, avec im-.' },
+  { id: 'fc017', themeId: 'prefixes', front: 'Réorganiser ou désorganiser ?', back: 'Réorganiser = organiser de nouveau ; désorganiser = retirer l’organisation.' },
+  { id: 'fc018', themeId: 'expressions', front: 'Sens de jeter l’éponge', back: 'Abandonner ou renoncer.' },
+  { id: 'fc019', themeId: 'expressions', front: 'Sens de couper l’herbe sous le pied', back: 'Devancer quelqu’un.' },
+  { id: 'fc020', themeId: 'familles', front: 'Nom de produire', back: 'Production.' },
+  { id: 'fc021', themeId: 'familles', front: 'Nom signifiant absence de décision', back: 'Indécision.' },
+  { id: 'fc022', themeId: 'familles', front: 'Conviction ou convaincant ?', back: 'Conviction = croyance ; convaincant = qui persuade, comme un argument.' },
+];
