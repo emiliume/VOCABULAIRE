@@ -68,6 +68,24 @@ export function selectExamQuestions(
     .slice(0, options.count);
 }
 
+export function selectBalancedQuestions(items: Question[], count: number): Question[] {
+  const groups = new Map<string, Question[]>();
+  items.forEach((question) => {
+    const key = question.examFormat ?? question.type;
+    groups.set(key, [...(groups.get(key) ?? []), question]);
+  });
+  const shuffledGroups = [...groups.values()].map((group) => shuffleQuestions(group));
+  const result: Question[] = [];
+  let index = 0;
+  while (result.length < count && shuffledGroups.some((group) => group.length > index)) {
+    for (const group of shuffledGroups) {
+      if (group[index] && result.length < count) result.push(group[index]);
+    }
+    index += 1;
+  }
+  return result;
+}
+
 export function filterQuestions(
   items: Question[],
   filters: { themeId?: string; level?: Level; type?: string },

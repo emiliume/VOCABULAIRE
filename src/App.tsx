@@ -3,6 +3,7 @@ import type { Flashcard, LessonStatus, PageId, ProgressState, Question } from '.
 import { lessons, themes } from './data/curriculum';
 import { flashcards as baseFlashcards } from './data/flashcards';
 import { questions as baseQuestions } from './data/questions';
+import { examQuestions } from './data/examQuestions';
 import { createInitialProgress, recordAttempt as recordAttemptState } from './lib/progress';
 import { clearProgress, loadProgress, saveProgress } from './lib/storage';
 import { Layout } from './components/Layout';
@@ -24,7 +25,7 @@ export default function App() {
   const [practiceQuestionIds, setPracticeQuestionIds] = useState<string[] | undefined>(undefined);
   const [practiceRequest, setPracticeRequest] = useState(0);
   const [notice, setNotice] = useState('');
-  const questions = useMemo(() => [...baseQuestions, ...progress.customQuestions], [progress.customQuestions]);
+  const questions = useMemo(() => [...baseQuestions, ...examQuestions, ...progress.customQuestions], [progress.customQuestions]);
   const cards = useMemo(() => [...baseFlashcards, ...progress.customCards], [progress.customCards]);
   const selectedLesson = lessons.find((lesson) => lesson.id === selectedLessonId) ?? lessons[0];
 

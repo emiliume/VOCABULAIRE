@@ -87,6 +87,7 @@ export function ExercisePlayer({ questions, onRecordAttempt, onReviseLesson, onE
         <Badge>Niveau {question.level}</Badge>
         <Badge>{theme?.title}</Badge>
       </div>
+      {question.source && <p className="question-source">{question.source}</p>}
       <h1 className="question-prompt">{question.prompt}</h1>
       {question.instruction && <p className="question-instruction">{question.instruction}</p>}
       <QuestionRenderer question={question} response={response} onResponse={setResponse} />
