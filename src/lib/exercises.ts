@@ -18,6 +18,25 @@ export function gradeQuestion(
   question: Question,
   response: string | Record<string, string>,
 ): ExerciseResult {
+  if (question.blanks) {
+    const answers = typeof response === 'string' ? {} : response;
+    const correctCount = question.blanks.filter(
+      (blank) => normalizeText(answers[blank.id] ?? '') === normalizeText(blank.answer),
+    ).length;
+    const totalCount = question.blanks.length;
+    return {
+      correct: correctCount === totalCount,
+      responseLabel: question.blanks
+        .map((blank, index) => `${index + 1}. ${answers[blank.id] || '—'}`)
+        .join(' ; '),
+      expectedLabel: question.blanks
+        .map((blank, index) => `${index + 1}. ${blank.answer}`)
+        .join(' ; '),
+      correctCount,
+      totalCount,
+    };
+  }
+
   if (question.type === 'Association' && question.pairs) {
     const answers = response as Record<string, string>;
     const correct = question.pairs.every(

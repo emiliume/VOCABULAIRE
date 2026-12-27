@@ -57,6 +57,13 @@ export interface QuestionPair {
   right: string;
 }
 
+export interface ClozeBlank {
+  id: string;
+  choices: string[];
+  answer: string;
+  explanation: string;
+}
+
 export interface Question {
   id: string;
   themeId: string;
@@ -74,6 +81,8 @@ export interface Question {
   lessonId: string;
   source?: string;
   examFormat?: string;
+  passage?: string;
+  blanks?: ClozeBlank[];
 }
 
 export interface Flashcard {
@@ -109,4 +118,6 @@ export interface ExerciseResult {
   correct: boolean;
   responseLabel: string;
   expectedLabel: string;
+  correctCount?: number;
+  totalCount?: number;
 }

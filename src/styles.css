@@ -994,6 +994,46 @@ textarea:focus {
   font-size: 0.85rem;
 }
 
+.cloze-container {
+  margin: 22px 0;
+}
+
+.cloze-passage {
+  padding: 18px;
+  color: var(--navy);
+  background: #f7f2e9;
+  border-left: 3px solid var(--burgundy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+.cloze-blank {
+  display: inline-block;
+  min-width: 34px;
+  color: var(--burgundy);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cloze-item {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+
+.cloze-item legend {
+  padding: 0 8px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.cloze-corrections {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
 .choice-list,
 .association-list {
   display: grid;
