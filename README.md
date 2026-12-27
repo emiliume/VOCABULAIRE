@@ -1,33 +1,28 @@
 # CL – Connaissance de la Langue
 
-Plateforme d'auto-formation et de préparation au concours de français, centrée sur la connaissance de la langue pour des apprenants de niveau B2 à C2.
+Plateforme d’auto-formation et de préparation au concours de français, centrée sur la connaissance de la langue pour des apprenants de niveau B2 à C2.
 
-## Architecture cible
+## Version courante
 
 - React + TypeScript + Vite
-- CSS éditorial responsive, sans dépendance de interface externe
-- Persistance locale avec localStorage
-- Données de cours, vocabulaire et questions structurées dans `src/data`
-- Logique d'exercice, de progression et de répétition espacée isolée dans `src/lib` pour permettre les tests
+- Interface éditoriale responsive : ivoire, navy, burgundy et beige
+- 9 spécialités : 6 en grammaire et 3 en vocabulaire
+- 20 leçons avec objectifs, cours, tableaux contrastifs, exemples, pièges et fiches de révision
+- 36 questions initiales couvrant les 10 formats d’exercice
+- Correction expliquée, distracteurs analysés et lien vers la leçon correspondante
+- Mode concours chronométré avec entraînement ciblé, mixte et simulation
+- Flashcards avec mélange, filtres et cartes personnelles
+- Carnet d’erreurs avec répétition espacée J+1, J+3, J+7, J+14 et J+30
+- Tableau de bord, statistiques par spécialité, série de jours et objectif quotidien
+- Banque de questions personnelles avec import JSON et export JSON/CSV
+- Persistance locale avec localStorage ; aucune clé API exposée
 
-## Pages
+## Architecture
 
-- Tableau de bord
-- Grammaire
-- Vocabulaire
-- Exercices
-- Mode concours
-- Flashcards
-- Carnet d'erreurs
-- Progression
-- Paramètres
-
-## Phases
-
-1. Core Learning : tableau de bord, sept thèmes, leçons et banque de questions initiale.
-2. Practice : types d'exercices, correction expliquée et mode concours.
-3. Personalization : flashcards, carnet d'erreurs, répétition espacée et statistiques.
-4. AI Integration : assistant professeur, uniquement avec une clé API côté serveur.
+- `src/data` : spécialités, leçons, questions et flashcards
+- `src/lib` : notation, filtres, statistiques, répétition espacée et stockage
+- `src/components` : navigation, rendu des questions et composants partagés
+- `src/pages` : tableau de bord, leçons, exercices, concours, flashcards, erreurs, progression et paramètres
 
 ## Commandes
 
@@ -38,4 +33,6 @@ npm test
 npm run build
 ```
 
-Les données restent locales dans le navigateur. Aucun compte ou service distant n'est requis pour la version core.
+## Limites assumées
+
+Les données restent locales dans le navigateur. La simulation du mode concours est pédagogique et ne prétend pas reproduire la structure officielle de l’épreuve HSGQG. L’assistant IA nécessite un backend serveur pour protéger les clés API et n’est pas configuré dans cette version.
