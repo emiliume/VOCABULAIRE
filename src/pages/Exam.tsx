@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ExerciseResult, Level, ProgressState, Question } from '../types';
 import { themes } from '../data/curriculum';
-import { gradeQuestion, selectExamQuestions } from '../lib/exercises';
+import { gradeQuestion, selectBalancedQuestions, selectExamQuestions } from '../lib/exercises';
+import { hsgqgProfile, languageFormats } from '../data/examProfiles';
 import { QuestionRenderer, type QuestionResponse } from '../components/QuestionRenderer';
 import { Badge, PageHeader } from '../components/UI';
 
@@ -48,6 +49,21 @@ export function Exam({ questions, progress, onRecordAttempt }: {
     if (session && timeLeft === 0 && !submitted) finish();
   }, [timeLeft]);
 
+  const launch = (selected: Question[], minutes = duration) => {
+    if (!selected.length) {
+      setError('Aucune question ne correspond à cette configuration.');
+      return;
+    }
+    finishedRef.current = false;
+    setError('');
+    setSession(selected);
+    setCurrentIndex(0);
+    setResponses({});
+    setExamResults([]);
+    setTimeLeft(minutes * 60);
+    setSubmitted(false);
+  };
+
   const start = () => {
     if (mode === 'targeted' && selectedThemes.length !== 1) {
       setError('Choisissez une spécialité pour l’entraînement ciblé.');
@@ -63,18 +79,12 @@ export function Exam({ questions, progress, onRecordAttempt }: {
       count,
       recentIds: progress.recentQuestions,
     });
-    if (!selected.length) {
-      setError('Aucune question ne correspond à cette configuration.');
-      return;
-    }
-    finishedRef.current = false;
-    setError('');
-    setSession(selected);
-    setCurrentIndex(0);
-    setResponses({});
-    setExamResults([]);
-    setTimeLeft(duration * 60);
-    setSubmitted(false);
+    launch(selected);
+  };
+
+  const startSimulation = () => {
+    const selected = selectBalancedQuestions(questions.filter((question) => question.source), 20);
+    launch(selected, 20);
   };
 
   const toggleTheme = (themeId: string) => {
@@ -111,6 +121,7 @@ export function Exam({ questions, progress, onRecordAttempt }: {
           <Badge>Niveau {question.level}</Badge>
           <Badge>{themes.find((theme) => theme.id === question.themeId)?.title}</Badge>
         </div>
+        {question.source && <p className="question-source">{question.source}</p>}
         <h2 className="question-prompt">{question.prompt}</h2>
         {question.instruction && <p className="question-instruction">{question.instruction}</p>}
         <QuestionRenderer
@@ -158,6 +169,31 @@ export function Exam({ questions, progress, onRecordAttempt }: {
         description="Composez une épreuve chronométrée, sans indice, puis consultez la correction complète."
         actions={<Badge tone="accent">Simulation pédagogique</Badge>}
       />
+      <section className="panel exam-profile">
+        <div className="panel-heading">
+          <div>
+            <p className="eyebrow">Analyse des sujets {hsgqgProfile.years.join(', ')}</p>
+            <h2>Profil HSGQG observé</h2>
+          </div>
+          <Badge tone="accent">{hsgqgProfile.uniqueExams} sujets uniques</Badge>
+        </div>
+        <p className="muted">{hsgqgProfile.note}</p>
+        <div className="exam-profile-parts">
+          {hsgqgProfile.parts.map((part) => (
+            <article key={part.title}>
+              <strong>{part.title} · {part.points} pts</strong>
+              <p>{part.description}</p>
+            </article>
+          ))}
+        </div>
+        <h3>Formats de Connaissance de la langue</h3>
+        <div className="format-list">
+          {languageFormats.map((format) => <Badge key={format.id}>{format.label}</Badge>)}
+        </div>
+        <p className="muted">{hsgqgProfile.duration}. La simulation ci-dessous porte uniquement sur la connaissance de la langue et équilibré les dix formats.</p>
+        <button className="button button-primary" onClick={startSimulation}>Lancer une simulation CL équilibrée · 20 questions</button>
+        <p className="exam-disclaimer">Cette simulation ne reproduit pas l’épreuve complète : elle ne comprend pas les épreuves de compréhension et de production orale ou écrite.</p>
+      </section>
       <div className="exam-config-grid">
         <section className="panel">
           <h2>Type d’entraînement</h2>
@@ -196,7 +232,7 @@ export function Exam({ questions, progress, onRecordAttempt }: {
           </label>
           <label className="field-label">
             <span>Nombre de questions</span>
-            <input type="number" min={1} max={36} value={count} onChange={(event) => setCount(Math.max(1, Math.min(36, Number(event.target.value))))} />
+            <input type="number" min={1} max={questions.length} value={count} onChange={(event) => setCount(Math.max(1, Math.min(questions.length, Number(event.target.value))))} />
           </label>
           <label className="field-label">
             <span>Durée en minutes</span>

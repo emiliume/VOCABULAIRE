@@ -44,7 +44,13 @@ export type ExerciseType =
   | 'Analyse grammaticale'
   | 'Texte à compléter'
   | 'Formation lexicale'
-  | 'Discrimination grammaticale';
+  | 'Discrimination grammaticale'
+  | 'Synonymes et antonymes'
+  | 'Expressions idiomatiques'
+  | 'Anaphores et pronoms'
+  | 'Passif et actif'
+  | 'Discours indirect'
+  | 'Reformulation à relation logique';
 
 export interface QuestionPair {
   left: string;
@@ -66,6 +72,8 @@ export interface Question {
   whyWrong?: Record<string, string>;
   tags: string[];
   lessonId: string;
+  source?: string;
+  examFormat?: string;
 }
 
 export interface Flashcard {

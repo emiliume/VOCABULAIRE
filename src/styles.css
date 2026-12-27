@@ -1116,6 +1116,49 @@ textarea:focus {
   margin: 10px 0;
 }
 
+.exam-profile {
+  margin-bottom: 20px;
+}
+
+.exam-profile-parts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.exam-profile-parts article {
+  padding: 12px;
+  background: #f7f2e9;
+  border: 1px solid var(--line);
+}
+
+.exam-profile-parts strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.78rem;
+}
+
+.exam-profile-parts p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.format-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 18px;
+}
+
+.question-source {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
 .exam-config-grid {
   grid-template-columns: 1.2fr 1fr;
 }
@@ -1422,6 +1465,10 @@ textarea:focus {
 
   .info-grid {
     grid-template-columns: 1fr;
+  }
+
+  .exam-profile-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
