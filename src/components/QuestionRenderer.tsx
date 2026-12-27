@@ -7,6 +7,45 @@ export function QuestionRenderer({ question, response, onResponse }: {
   response: QuestionResponse;
   onResponse: (response: QuestionResponse) => void;
 }) {
+  const blanks = question.blanks;
+  const passage = question.passage;
+  if (blanks && passage) {
+    const answers = typeof response === 'string' ? {} : response;
+    const parts = passage.split(/(\{\{[^}]+\}\})/g);
+    return (
+      <div className="cloze-container">
+        <p className="cloze-passage">
+          {parts.map((part) => {
+            const match = part.match(/^\{\{([^}]+)\}\}$/);
+            if (!match) return part;
+            const blankIndex = blanks.findIndex((blank) => blank.id === match[1]);
+            return <span className="cloze-blank" key={match[1]}>{`[${blankIndex + 1}]`}</span>;
+          })}
+        </p>
+        {blanks.map((blank, blankIndex) => (
+          <fieldset className="cloze-item" key={blank.id}>
+            <legend>Item {blankIndex + 1}</legend>
+            <div className="choice-list">
+              {blank.choices.map((choice, choiceIndex) => (
+                <label className={answers[blank.id] === choice ? 'choice choice-selected' : 'choice'} key={choice}>
+                  <input
+                    type="radio"
+                    name={`${question.id}-${blank.id}`}
+                    value={choice}
+                    checked={answers[blank.id] === choice}
+                    onChange={() => onResponse({ ...answers, [blank.id]: choice })}
+                  />
+                  <span className="choice-letter">{String.fromCharCode(65 + choiceIndex)}</span>
+                  <span>{choice}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
+    );
+  }
+
   if (question.type === 'Association' && question.pairs) {
     const answers = typeof response === 'string' ? {} : response;
     const options = [...new Set(question.pairs.map((pair) => pair.right))];

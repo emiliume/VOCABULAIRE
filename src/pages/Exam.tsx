@@ -73,7 +73,7 @@ export function Exam({ questions, progress, onRecordAttempt }: {
       setError('Choisissez au moins deux spécialités pour l’entraînement mixte.');
       return;
     }
-    const selected = selectExamQuestions(questions, {
+    const selected = selectExamQuestions(questions.filter((question) => !question.blanks), {
       themeIds: selectedThemes,
       level: level || undefined,
       count,
@@ -83,8 +83,17 @@ export function Exam({ questions, progress, onRecordAttempt }: {
   };
 
   const startSimulation = () => {
-    const selected = selectBalancedQuestions(questions.filter((question) => question.source), 20);
+    const selected = selectBalancedQuestions(questions.filter((question) => question.source && !question.blanks), 20);
     launch(selected, 20);
+  };
+
+  const startClozeSimulation = () => {
+    const selected = selectExamQuestions(questions.filter((question) => question.blanks), {
+      themeIds: [],
+      count: 1,
+      recentIds: progress.recentQuestions,
+    });
+    launch(selected, 5);
   };
 
   const toggleTheme = (themeId: string) => {
@@ -139,12 +148,13 @@ export function Exam({ questions, progress, onRecordAttempt }: {
   }
 
   if (session && submitted) {
-    const correctCount = examResults.filter((item) => item.result.correct).length;
+    const correctCount = examResults.reduce((total, item) => total + (item.result.correctCount ?? (item.result.correct ? 1 : 0)), 0);
+    const totalCount = examResults.reduce((total, item) => total + (item.result.totalCount ?? 1), 0);
     return (
       <section className="session-summary">
         <p className="eyebrow">Copie remise</p>
-        <h1>{correctCount} / {examResults.length}</h1>
-        <p>{examResults.length ? Math.round((correctCount / examResults.length) * 100) : 0} % de réponses correctes.</p>
+        <h1>{correctCount} / {totalCount}</h1>
+        <p>{totalCount ? Math.round((correctCount / totalCount) * 100) : 0} % de réponses correctes.</p>
         <button className="button button-primary" onClick={() => { setSession(null); setSubmitted(false); }}>Nouvelle épreuve</button>
         <div className="review-list">
           <h2>Correction détaillée</h2>
@@ -154,6 +164,13 @@ export function Exam({ questions, progress, onRecordAttempt }: {
               <p>{question.prompt}</p>
               <strong>Réponse attendue : {result.expectedLabel}</strong>
               <p>{question.explanation}</p>
+              {question.blanks && (
+                <div className="cloze-corrections">
+                  {question.blanks.map((blank, index) => (
+                    <p key={blank.id}><strong>Item {index + 1} : {blank.answer}</strong> — {blank.explanation}</p>
+                  ))}
+                </div>
+              )}
             </article>
           ))}
         </div>
@@ -191,7 +208,10 @@ export function Exam({ questions, progress, onRecordAttempt }: {
           {languageFormats.map((format) => <Badge key={format.id}>{format.label}</Badge>)}
         </div>
         <p className="muted">{hsgqgProfile.duration}. La simulation ci-dessous porte uniquement sur la connaissance de la langue et équilibré les dix formats.</p>
-        <button className="button button-primary" onClick={startSimulation}>Lancer une simulation CL équilibrée · 20 questions</button>
+        <div className="panel-actions">
+          <button className="button button-primary" onClick={startSimulation}>Lancer une simulation CL équilibrée · 20 questions</button>
+          <button className="button button-secondary" onClick={startClozeSimulation}>Lancer un texte à trous HSGQG · 5 items</button>
+        </div>
         <p className="exam-disclaimer">Cette simulation ne reproduit pas l’épreuve complète : elle ne comprend pas les épreuves de compréhension et de production orale ou écrite.</p>
       </section>
       <div className="exam-config-grid">

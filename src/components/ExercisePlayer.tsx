@@ -23,7 +23,8 @@ export function ExercisePlayer({ questions, onRecordAttempt, onReviseLesson, onE
 
   const question = questions[currentIndex];
   const theme = themes.find((item) => item.id === question.themeId);
-  const correctCount = answers.filter((item) => item.result.correct).length;
+  const correctCount = answers.reduce((total, item) => total + (item.result.correctCount ?? (item.result.correct ? 1 : 0)), 0);
+  const totalCount = answers.reduce((total, item) => total + (item.result.totalCount ?? 1), 0);
 
   const submit = () => {
     if (result) return;
@@ -48,8 +49,8 @@ export function ExercisePlayer({ questions, onRecordAttempt, onReviseLesson, onE
     return (
       <section className="session-summary">
         <p className="eyebrow">Série terminée</p>
-        <h1>{correctCount} / {answers.length}</h1>
-        <p>{answers.length ? Math.round((correctCount / answers.length) * 100) : 0} % de réponses correctes.</p>
+        <h1>{correctCount} / {totalCount}</h1>
+        <p>{totalCount ? Math.round((correctCount / totalCount) * 100) : 0} % de réponses correctes.</p>
         <div className="summary-actions">
           <button className="button button-primary" onClick={onExit}>Nouvelle série</button>
           {wrongAnswers.length > 0 && <button className="button button-secondary" onClick={() => wrongAnswers[0] && onReviseLesson(wrongAnswers[0].question)}>Réviser une notion</button>}
@@ -70,11 +71,13 @@ export function ExercisePlayer({ questions, onRecordAttempt, onReviseLesson, onE
     );
   }
 
-  const associationComplete = question.type !== 'Association' || !question.pairs || question.pairs.every((pair) => {
-    const answersForQuestion = typeof response === 'string' ? {} : response;
-    return Boolean(answersForQuestion[pair.left]);
-  });
-  const canSubmit = Boolean(response) && associationComplete && !result;
+  const answersForQuestion = typeof response === 'string' ? {} : response;
+  const responseComplete = question.blanks
+    ? question.blanks.every((blank) => Boolean(answersForQuestion[blank.id]))
+    : question.type === 'Association' && question.pairs
+      ? question.pairs.every((pair) => Boolean(answersForQuestion[pair.left]))
+      : typeof response === 'string' && Boolean(response);
+  const canSubmit = responseComplete && !result;
 
   return (
     <section className="exercise-player">
@@ -93,9 +96,16 @@ export function ExercisePlayer({ questions, onRecordAttempt, onReviseLesson, onE
       <QuestionRenderer question={question} response={response} onResponse={setResponse} />
       {result && (
         <div className={result.correct ? 'feedback feedback-success' : 'feedback feedback-danger'}>
-          <strong>{result.correct ? 'Bonne réponse' : 'Réponse incorrecte'}</strong>
+          <strong>{question.blanks ? `${result.correctCount} / ${result.totalCount} item(s) correct(s)` : result.correct ? 'Bonne réponse' : 'Réponse incorrecte'}</strong>
           {!result.correct && <p>Réponse attendue : {result.expectedLabel}</p>}
           <p>{question.explanation}</p>
+          {question.blanks && (
+            <div className="cloze-corrections">
+              {question.blanks.map((blank, index) => (
+                <p key={blank.id}><strong>Item {index + 1} : {blank.answer}</strong> — {blank.explanation}</p>
+              ))}
+            </div>
+          )}
           {!result.correct && typeof response === 'string' && question.whyWrong?.[response] && (
             <p>{question.whyWrong[response]}</p>
           )}
